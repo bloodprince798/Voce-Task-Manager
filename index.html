@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Voice Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Mobile Menu Button (Only for mobile) -->
+    <div class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-tasks"></i>
+                <h1>Voice Tasks</h1>
+            </div>
+            <div class="controls">
+                <button id="themeToggle" class="btn-icon" title="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="micBtn" class="btn-mic" title="Voice command">
+                    <i class="fas fa-microphone"></i>
+                    <span class="pulse"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Mobile Side Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="menu-header">
+                <h3>Menu</h3>
+                <button class="close-menu" id="closeMenu">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="menu-items">
+                <a href="#" class="menu-item active">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-history"></i> History
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-question-circle"></i> Help
+                </a>
+            </div>
+        </div>
+
+        <!-- Voice Status -->
+        <div class="voice-status">
+            <div id="voiceText">Tap mic and say: "Add task" or "Delete task"</div>
+            <div class="wave">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+
+        <!-- Add Task -->
+        <div class="add-task">
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Type task here...">
+                <button id="addBtn" class="btn-primary">
+                    <i class="fas fa-plus"></i> Add
+                </button>
+            </div>
+            <div class="quick-commands">
+                <button class="quick-btn" data-command="Add workout">Workout</button>
+                <button class="quick-btn" data-command="Add shopping">Shopping</button>
+                <button class="quick-btn" data-command="Add meeting">Meeting</button>
+                <button class="quick-btn" data-command="Add study">Study</button>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-container">
+            <div class="progress-header">
+                <h3><i class="fas fa-chart-line"></i> Progress</h3>
+                <button id="clearAll" class="btn-clear">
+                    <i class="fas fa-trash"></i> Clear All
+                </button>
+            </div>
+            <div class="progress-info">
+                <div class="progress-text">
+                    <span id="taskCount">0/0 tasks</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task Lists (Mobile: Stacked, Desktop: Side by Side) -->
+        <div class="task-sections">
+            <!-- Pending Tasks -->
+            <div class="task-list pending">
+                <div class="list-header">
+                    <h2><i class="fas fa-clock"></i> Pending</h2>
+                    <span class="badge" id="pendingCount">0</span>
+                </div>
+                <div id="pendingTasks" class="tasks-container">
+                    <!-- Tasks will appear here -->
+                </div>
+            </div>
+
+            <!-- Completed Tasks -->
+            <div class="task-list completed">
+                <div class="list-header">
+                    <h2><i class="fas fa-check-circle"></i> Completed</h2>
+                    <span class="badge" id="completedCount">0</span>
+                </div>
+                <div id="completedTasks" class="tasks-container">
+                    <!-- Completed tasks here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation (Mobile Only) -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-plus-circle"></i>
+                <span>Add</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-microphone"></i>
+                <span>Voice</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <!-- Footer -->
+        <footer>
+            <p>Tap commands: 
+                <span class="command" data-command="Add workout">Workout</span> | 
+                <span class="command" data-command="Add shopping">Shopping</span> | 
+                <span class="command" data-command="Clear all">Clear All</span>
+            </p>
+            <p class="footer-note">Drag tasks to reorder | Tap to complete</p>
+        </footer>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="addSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="deleteSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-game-jump-coin-216.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
